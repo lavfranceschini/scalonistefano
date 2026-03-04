@@ -1,0 +1,353 @@
+   * {
+        margin: 0;<br/>
+        padding: 0;<br/>
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Open Sans', sans-serif;<br/>
+        background: linear-gradient(135deg, var(--creme) 0%, var(--terracotta-claro) 100%);<br/>
+        color: var(--text-color-dark);<br/>
+        min-height: 100vh;<br/>
+        display: flex;<br/>
+        justify-content: center;<br/>
+        align-items: flex-start; /* Alinha ao topo para melhor visualização do conteúdo */<br/>
+        padding: 20px;
+    }
+
+    .container {
+        width: 100%;<br/>
+        max-width: 450px; /* Largura máxima para mobile-first */<br/>
+        background-color: rgba(255, 255, 255, 0.95);<br/>
+        border-radius: 15px;<br/>
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);<br/>
+        overflow: hidden;<br/>
+        text-align: center;<br/>
+        padding-bottom: 20px;
+    }
+
+    /* Imagem de Topo */
+    .top-image-container {
+        width: 100%;<br/>
+        height: 180px; /* Altura da imagem de topo */<br/>
+        background-image: url('https://via.placeholder.com/450x180/D4A574/5C4033?text=IMMAGINE+MUSEO/LIBRO'); /* Placeholder */<br/>
+        background-size: cover;<br/>
+        background-position: center;<br/>
+        position: relative;<br/>
+        margin-bottom: -60px; /* Sobrepõe a imagem de perfil */
+    }
+
+    /* Seção de Perfil */
+    .profile-section {
+        position: relative;<br/>
+        z-index: 1;<br/>
+        margin-top: 0; /* Ajustado para a sobreposição */
+    }
+
+    .profile-pic {
+        width: 120px;<br/>
+        height: 120px;<br/>
+        border-radius: 50%;<br/>
+        border: 5px solid var(--ocre); /* Borda elegante */<br/>
+        object-fit: cover;<br/>
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);<br/>
+        margin-bottom: 15px;<br/>
+        background-color: var(--creme); /* Fundo para placeholder */
+    }
+
+    .bio {
+        font-family: 'Merriweather', serif;<br/>
+        font-size: 1.2em;<br/>
+        color: var(--marrom-profundo);<br/>
+        margin: 0 20px 25px;<br/>
+        line-height: 1.4;<br/>
+        font-weight: 700;
+    }
+
+    /* Seção de Links */
+    .links-section {
+        display: flex;<br/>
+        flex-direction: column;<br/>
+        gap: 15px;<br/>
+        padding: 0 20px;
+    }
+
+    .link-button {
+        display: flex;<br/>
+        align-items: center;<br/>
+        justify-content: center;<br/>
+        padding: 15px 20px;<br/>
+        background-color: var(--ocre);<br/>
+        color: var(--text-color-light);<br/>
+        text-decoration: none;<br/>
+        border-radius: 10px;<br/>
+        font-weight: 600;<br/>
+        font-size: 1.1em;<br/>
+        transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;<br/>
+        position: relative;<br/>
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .link-button:hover {<br/>
+        background-color: var(--terracotta);<br/>
+        transform: translateY(-3px);<br/>
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .link-button i {
+        margin-right: 10px;<br/>
+        font-size: 1.2em;
+    }
+
+    /* Botão Principal (Compra il Libro) */
+    .main-button {
+        background-color: var(--terracotta);<br/>
+        color: var(--text-color-light);<br/>
+        font-size: 1.2em;<br/>
+        padding: 18px 25px;<br/>
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);<br/>
+        animation: pulse 2s infinite;
+    }
+
+    .main-button:hover {<br/>
+        background-color: var(--marrom-profundo);<br/>
+        animation: none; /* Para a animação no hover */
+    }
+
+    .badge {
+        position: absolute;<br/>
+        top: -10px;<br/>
+        right: -10px;<br/>
+        background-color: #C62828; /* Vermelho para destaque */<br/>
+        color: var(--text-color-light);<br/>
+        padding: 5px 10px;<br/>
+        border-radius: 5px;<br/>
+        font-size: 0.8em;<br/>
+        font-weight: bold;<br/>
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);<br/>
+        white-space: nowrap; /* Evita quebra de linha */
+    }
+
+    /* Animação de Pulso */
+    @keyframes pulse {
+        0% { transform: scale(1); box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25); }<br/>
+        50% { transform: scale(1.02); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }<br/>
+        100% { transform: scale(1); box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25); }
+    }
+
+    /* Footer Social */
+    .social-footer {
+        margin-top: 30px;<br/>
+        display: flex;<br/>
+        justify-content: center;<br/>
+        gap: 25px;
+    }
+
+    .social-icon {
+        width: 35px;<br/>
+        height: 35px;<br/>
+        fill: var(--marrom-profundo);<br/>
+        transition: fill 0.3s ease, transform 0.2s ease;
+    }
+
+    .social-icon:hover {<br/>
+        fill: var(--terracotta);<br/>
+        transform: translateY(-3px);
+    }
+
+    /* Media Queries para Responsividade */
+    @media (min-width: 768px) {
+        .container {
+            max-width: 600px;<br/>
+            padding-bottom: 30px;
+        }
+        .top-image-container {
+            height: 220px;<br/>
+            margin-bottom: -70px;
+        }
+        .profile-pic {
+            width: 140px;<br/>
+            height: 140px;<br/>
+            border-width: 6px;
+        }
+        .bio {
+            font-size: 1.35em;<br/>
+            margin: 0 30px 30px;
+        }
+        .links-section {
+            gap: 18px;<br/>
+            padding: 0 30px;
+        }
+        .link-button {
+            padding: 18px 25px;<br/>
+            font-size: 1.15em;
+        }
+        .main-button {
+            font-size: 1.3em;<br/>
+            padding: 20px 30px;
+        }
+        .badge {
+            font-size: 0.9em;<br/>
+            top: -12px;<br/>
+            right: -12px;
+        }
+        .social-footer {
+            margin-top: 40px;<br/>
+            gap: 30px;
+        }
+        .social-icon {
+            width: 40px;<br/>
+            height: 40px;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .container {
+            max-width: 700px;<br/>
+            padding-bottom: 40px;
+        }
+        .top-image-container {
+            height: 250px;<br/>
+            margin-bottom: -80px;
+        }
+        .profile-pic {
+            width: 160px;<br/>
+            height: 160px;<br/>
+            border-width: 7px;
+        }
+        .bio {
+            font-size: 1.5em;<br/>
+            margin: 0 40px 35px;
+        }
+        .links-section {
+            gap: 20px;<br/>
+            padding: 0 40px;
+        }
+        .link-button {
+            padding: 20px 30px;<br/>
+            font-size: 1.2em;
+        }
+        .main-button {
+            font-size: 1.4em;<br/>
+            padding: 22px 35px;
+        }
+        .badge {
+            font-size: 1em;<br/>
+            top: -15px;<br/>
+            right: -15px;
+        }
+        .social-footer {
+            margin-top: 50px;<br/>
+            gap: 35px;
+        }
+        .social-icon {
+            width: 45px;<br/>
+            height: 45px;
+        }
+    }
+
+    /* Ícones (Font Awesome - para simplificar, mas pode ser SVG inline) */
+    @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css");
+</style>
+
+    
+        
+        
+            
+            <div class="profile-section">
+        <!-- Foto de Perfil (Placeholder) -->
+        <img src="https://via.placeholder.com/120x120/D4A574/5C4033?text=SS" alt="Foto de Perfil Stefano Scaloni" class="profile-pic"><br/>
+        <!-- Substitua 'https://via.placeholder.com/120x120/D4A574/5C4033?text=SS' pela URL da sua foto de perfil -->
+
+        <h1 class="bio">TEMA: BABBO STENO (… Il tempo non esiste) SVOLGIMENTO: Romanzo di una vita e… di altre vite – Stefano Scaloni</h1>
+    </div>
+
+    <div class="links-section">
+        <!-- Botão Principal: Compra il Libro --><br/>
+        <a href="https://sua-landing-page-do-livro.com" target="_blank" class="link-button main-button" data-link-id="compra-libro">
+            <i class="fas fa-book"></i> Compra il Libro
+            <span class="badge">Edizione Limitata 20% OFF</span>
+        </a>
+
+        <!-- Botão: Segui su Instagram --><br/>
+        <a href="https://instagram.com/seu-usuario" target="_blank" class="link-button" data-link-id="instagram">
+            <i class="fab fa-instagram"></i> Segui su Instagram
+        </a>
+
+        <!-- Botão: Iscriviti alla Newsletter --><br/>
+        <a href="https://sua-newsletter.com/iscriviti" target="_blank" class="link-button" data-link-id="newsletter">
+            <i class="fas fa-envelope"></i> Iscriviti alla Newsletter
+        </a>
+
+        <!-- Botão: Consultoria --><br/>
+        <a href="https://sua-pagina-de-consultoria.com" target="_blank" class="link-button" data-link-id="consultoria">
+            <i class="fas fa-handshake"></i> Consultoria
+        </a>
+
+        <!-- Botão: LinkedIn --><br/>
+        <a href="https://linkedin.com/in/seu-perfil" target="_blank" class="link-button" data-link-id="linkedin">
+            <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+
+        <!-- Espaços para links adicionais (descomente e personalize) -->
+        <!--
+        <a href="https://seu-outro-link.com" target="_blank" class="link-button" data-link-id="outro-link-1">
+            <i class="fas fa-link"></i> Il Mio Blog
+        </a>
+        <a href="https://seu-outro-link-2.com" target="_blank" class="link-button" data-link-id="outro-link-2">
+            <i class="fas fa-video"></i> Guarda i Miei Video
+        </a>
+        -->
+    </div>
+
+    <!-- Footer com Redes Sociais -->
+    <div class="social-footer">
+        <a href="https://instagram.com/seu-usuario" target="_blank" aria-label="Instagram"><br/>
+            <svg class="social-icon" viewBox="0 0 448 512"><!--! Font Awesome Pro 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1-27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.2-26.2 26.2-34.4 58-36.2 93.9-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9 26.2 26.2 58 34.4 93.9 36.2 37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+        </a>
+        <a href="https://facebook.com/seu-usuario" target="_blank" aria-label="Facebook"><br/>
+            <svg class="social-icon" viewBox="0 0 512 512"><!--! Font Awesome Pro 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.42 19.12-40.42 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></svg>
+        </a>
+        <a href="https://twitter.com/seu-usuario" target="_blank" aria-label="Twitter"><br/>
+            <svg class="social-icon" viewBox="0 0 512 512"><!--! Font Awesome Pro 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.57 298.55-298.55 298.55-59.45 0-114.65-17.21-161.14-47.51 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.544-16.568 130.303-44.831-46.111-1.049-84.731-31.248-98.592-72.42 6.148.953 12.995 1.624 19.864 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.217 12.67 47.435 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.217 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.319 66.599-25.34-7.798 24.366-24.366 44.833-46.11 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/seu-perfil" target="_blank" aria-label="LinkedIn"><br/>
+            <svg class="social-icon" viewBox="0 0 448 512"><!--! Font Awesome Pro 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M416 32H32C14.3 32 0 46.3 0 64v384c0 17.7 14.3 32 32 32h384c17.7 0 32-14.3 32-32V64c0-17.7-14.3-32-32-32zM135.4 416H69V202.2h66.4V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 135 102.2 135c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.2-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.1 79.7 101.9V416z"/></svg>
+        </a>
+    </div>
+</div>
+
+<script>
+    // Google Analytics (Substitua 'YOUR_GA_TRACKING_ID' pelo seu ID real)
+    // <!-- Global site tag (gtag.js) - Google Analytics -->
+    // <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA_TRACKING_ID"></script>
+    // <script>
+    //   window.dataLayer = window.dataLayer || [];
+    //   function gtag(){dataLayer.push(arguments);}
+    //   gtag('js', new Date());
+    //   gtag('config', 'YOUR_GA_TRACKING_ID');
+    // </script>
+
+    // Contador de Cliques
+    document.addEventListener('DOMContentLoaded', () => {
+        const linkButtons = document.querySelectorAll('.link-button');
+
+        linkButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const linkId = button.getAttribute('data-link-id');
+                if (linkId) {
+                    let clicks = localStorage.getItem(`clicks_${linkId}`);
+                    clicks = clicks ? parseInt(clicks) + 1 : 1;
+                    localStorage.setItem(`clicks_${linkId}`, clicks);
+                    // console.log(`Link '${linkId}' clicado ${clicks} vezes.`); // Para depuração
+                }
+            });
+        });
+
+        // Exemplo de como recuperar os cliques (pode ser usado para um dashboard interno)
+        // function getClicks(linkId) {
+        //     return parseInt(localStorage.getItem(`clicks_${linkId}`) || '0');
+        // }
+        // console.log('Cliques no livro:', getClicks('compra-libro'));
+    });
+</script>
